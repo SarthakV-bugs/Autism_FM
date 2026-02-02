@@ -1,0 +1,17 @@
+# IDEs
+.idea/
+.vscode/
+__pycache__/
+
+# Data & Binary Files (Large files)
+*.xlsx
+*.csv
+*.pdf
+*.npy
+*.png
+
+# Large Folders
+fasta/
+variants/
+debugging/
+experiments/*.npy
