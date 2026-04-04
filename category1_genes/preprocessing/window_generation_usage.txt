@@ -1,0 +1,95 @@
+
+================================================================================
+How to run variant_windows_robust.py
+================================================================================
+
+BASIC USAGE:
+------------
+python variant_windows_robust.py \
+    --vcf_dir /path/to/vcf/files \
+    --ref /path/to/hg38.fa \
+    --out_dir /path/to/output
+
+FULL EXAMPLE (with all parameters):
+-----------------------------------
+python variant_windows_robust.py \
+    --vcf_dir /home/group_shyam01/data/SPARK/pub/iWES_V2/variants/deepvariant/gvcf \
+    --ref /home/sachin/spark/data/hg38_ref/hg38_primary_allchr.fa \
+    --out_dir /mnt/data/shyam/sarthak/variant_windows \
+    --flank 1024 \
+    --qual 30.0 \
+    --dp 10 \
+    --gq 20 \
+    --max_windows 500 \
+    --seed 42 \
+    --workers 8 \
+    --shards 4
+
+
+PARAMETER GUIDE:
+----------------
+REQUIRED:
+  --vcf_dir     Directory containing .vcf.gz or .gvcf.gz files (must have .tbi index)
+  --ref         Reference genome FASTA file (e.g., hg38.fa)
+  --out_dir     Output directory (will create shard_0, shard_1, ... subdirectories)
+
+OPTIONAL FILTERS:
+  --flank       Flanking sequence length on each side of variant (default: 1024)
+                Total window = 2*flank + variant_length
+  --qual        Minimum variant QUAL score (default: 30.0)
+  --dp          Minimum per-sample read depth (FORMAT/DP) (default: 10)
+  --gq          Minimum genotype quality (FORMAT/GQ) (default: 20)
+  --max_windows Maximum variants per sample (default: None = no limit)
+
+PERFORMANCE:
+  --seed        Random seed for reproducible subsampling (default: 42)
+  --workers     Number of parallel CPU processes (default: CPU_count - 1)
+  --shards      Number of output shards for parallel GPU embedding (default: 4)
+
+
+OUTPUT STRUCTURE:
+-----------------
+out_dir/
+├── shard_0/
+│   ├── SP0001234_variants.fa
+│   ├── SP0005678_variants.fa
+│   └── ...
+├── shard_1/
+│   └── ...
+├── shard_2/
+│   └── ...
+└── shard_3/
+    └── ...
+
+Each FASTA file contains variant-centered windows:
+>SP0001234|chr1:12345|11321-13369|reflen=1|allele=A
+ACGTACGT...
+>SP0001234|chr2:67890|66866-68914|reflen=1|allele=G
+TGCATGCA...
+
+
+WHAT THIS SCRIPT DOES:
+----------------------
+✅ Reads VCF/gVCF files
+✅ Filters variants (PASS, QUAL, DP, GQ, non-hom-ref)
+✅ Handles gVCF <*> alleles correctly
+✅ Extracts flanking sequence from reference genome
+✅ Inserts ALT allele into reference context
+✅ Writes variant-centered FASTA windows
+✅ Shards output across N directories
+
+❌ Does NOT generate embeddings (that's the next step)
+
+
+EMBEDDING GENERATION (separate step):
+-------------------------------------
+This script only produces FASTA files. To generate embeddings, you need:
+
+1. Load a foundation model (e.g., Nucleotide Transformer, HyenaDNA)
+2. Feed the FASTA files through the model
+3. Extract embeddings (typically from the variant position)
+
+Example workflow:
+  Step 1: variant_windows_robust.py → FASTA files
+  Step 2: embed_variants.py → embeddings (NumPy/HDF5)
+  Step 3: train_model.py → ASD prediction model
