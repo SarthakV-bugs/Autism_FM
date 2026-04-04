@@ -9,7 +9,7 @@ import pysam
 TOTAL_SEQ_LEN = 2048
 FLANK_SEQ_LEN = TOTAL_SEQ_LEN // 2
 
-VARIANT_DIR = "/home/ibab/PycharmProjects/Autism_FM/variants"
+VARIANT_DIR = "/pilot_study/variants"
 OUT_DIR = "../fasta"
 
 REF_GENOME = "/home/ibab/Desktop/Sem4/human_hg38/1_reference/hg38.fa"

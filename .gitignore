@@ -11,7 +11,7 @@ __pycache__/
 *.png
 
 # Large Folders
-fasta/
-variants/
-debugging/
+pilot_study/fasta/
+pilot_study/variants/
+pilot_study/debugging/
 experiments/*.npy

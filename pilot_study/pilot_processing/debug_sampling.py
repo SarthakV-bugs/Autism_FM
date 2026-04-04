@@ -10,7 +10,7 @@ import pysam
 GVCF_ROOT = "/home/group_shyam01/data/SPARK/pub/iWES_V2/variants/deepvariant/gvcf"
 SPID_FILE = "/home/ibab/PycharmProjects/Autism_FM/pilot_v1/pilot_SPIDS.txt"
 SPID_FILE = "/mnt/data/shyam/sarthak/SPARK_DAFT/pilot_v1/pilot_SPIDS.txt"
-OUT_DIR = "variants"
+OUT_DIR = "../variants"
 
 VARIANTS_PER_SPID = 500
 RANDOM_SEED = 42

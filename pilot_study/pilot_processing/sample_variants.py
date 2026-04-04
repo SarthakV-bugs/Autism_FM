@@ -5,13 +5,12 @@ Genotype(GT) exists and randomly from all the Chromosomes(avoids positional bias
 import os
 import random
 import pysam
-from nltk.sem.chat80 import continent
 
 #Configs
 GVCF_ROOT = "/home/group_shyam01/data/SPARK/pub/iWES_V2/variants/deepvariant/gvcf"
 SPID_FILE = "/home/ibab/PycharmProjects/Autism_FM/pilot_v1/pilot_SPIDS.txt"
 SPID_FILE = "/mnt/data/shyam/sarthak/SPARK_DAFT/pilot_v1/pilot_SPIDS.txt"
-OUT_DIR = "variants"
+OUT_DIR = "../variants"
 
 VARIANTS_PER_SPID = 500
 RANDOM_SEED = 42
@@ -19,7 +18,7 @@ RANDOM_SEED = 42
 AUTOSOMES = {f"chr{i}" for i in range(1,23)} #excluding the sex chromosomes initially
 
 #script
-random.seed(RANDOM_SEED)
+random.seed(RANDOM_SEED) #randomly sampled the variants
 os.makedirs(OUT_DIR, exist_ok=True)
 
 with open(SPID_FILE) as f:

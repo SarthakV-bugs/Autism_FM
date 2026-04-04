@@ -9,7 +9,7 @@ from tqdm import tqdm
 from transformers import AutoTokenizer, AutoModel
 
 #from other files
-from experiments.daft2 import parse_fasta_generator
+from pilot_study.experiments.daft2 import parse_fasta_generator
 
 #Configs
 BATCH_SIZE = 16

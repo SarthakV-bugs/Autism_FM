@@ -1,0 +1,8 @@
+#storage format
+samples/
+└── SP0113892/  ← Sample group name (no .gvcf)
+    ├── embeddings:     [...]
+    ├── variant_ids:    ["SP0113892.gvcf|AFF2|chrX:148886022|...", ...]  ← .gvcf preserved here
+    ├── genes:          ["AFF2", ...]
+    ├── chromosomes:    ["chrX", ...]
+    └── positions:      [148886022, ...]
