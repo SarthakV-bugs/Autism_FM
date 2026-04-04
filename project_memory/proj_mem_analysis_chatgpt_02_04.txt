@@ -1,0 +1,253 @@
+﻿🧠 SPARK DAFT — Autism Genomics Representation Analysis Memory
+===============================================================
+Use this to resume context in a new ChatGPT conversation.
+Paste this entire file and say: "resume from project memory".
+
+🎯 PROJECT OVERVIEW
+Goal
+Build a classification pipeline for:
+ASD vs Control using genomic embeddings
+Long-term objective:
+🔬 Develop a foundation model for autism genomics
+
+Conceptual Pipeline (CURRENT)
+Pretrained Nucleotide Transformer embeddings (per variant, 1280-dim)
+↓
+Aggregation (Mean / Transformer)
+↓
+Sample-level embedding (4935 × 1280)
+↓
+Logistic Regression (5-fold CV)
+↓
+Evaluation + Diagnostics (plots, FP analysis, PCA, UMAP)
+
+📊 DATASET
+Samples
+    • Total: 4935
+    • ASD: 2041
+    • Control: 2894
+
+Embeddings
+    • Dimension: 1280
+    • Source: pretrained nucleotide transformer
+    • Type: fixed (not fine-tuned)
+
+Key Assumption (Initial)
+Embeddings contain sufficient biological signal for ASD classification
+
+⚙️ METHODS
+Aggregation Strategies
+1. Mean Pooling
+    • Simple average over variants
+    • Baseline
+2. Transformer Aggregation
+    • Learns attention over variants
+    • Expected to improve signal extraction
+
+Classifier
+    • Logistic Regression
+    • StandardScaler
+    • class_weight="balanced"
+    • 5-fold Stratified CV
+
+📈 RESULTS
+🟢 Mean Aggregation (Best)
+    • Accuracy: ~0.619
+    • ROC-AUC: ~0.666
+    • F1: ~0.56
+    • PR-AUC: ~0.56
+
+🔵 Transformer Aggregation
+    • Accuracy: ~0.588
+    • ROC-AUC: ~0.628
+    • F1: ~0.55
+    • PR-AUC: ~0.50
+
+🚨 Key Observation
+Transformer aggregation underperforms mean pooling
+
+🔬 DIAGNOSTIC ANALYSIS
+
+🔥 1. FALSE POSITIVE CONFIDENCE ANALYSIS
+Method
+    • Extract FP probabilities
+    • Compare to median probability
+
+Result
+    • Transformer:
+→ 0.988 ± 0.020 high-confidence FP ratio
+    • Mean:
+→ ~1.000 high-confidence FP ratio
+
+💣 Interpretation
+False positives are high-confidence errors, not uncertain predictions
+
+🔥 2. PROBABILITY DISTRIBUTION
+Observation
+    • Strong overlap between ASD and Control
+    • Control shifted toward ASD probability range
+
+Interpretation
+Poor separability in probability space
+
+🔥 3. FP vs TP DISTRIBUTION
+Observation
+    • FP distribution ≈ TP distribution
+
+💣 Critical Insight
+Model cannot distinguish FP from TP
+
+🔥 4. BOXPLOT (CONFIDENCE)
+Observation
+    • FP median ≈ TP median (~0.63–0.67)
+    • FP includes extreme high-confidence values (~0.98)
+
+Interpretation
+Model is confidently wrong
+
+🔥 5. PR CURVE
+    • PR-AUC ≈ 0.50
+    • Precision ≈ random
+
+Interpretation
+Model fails at ranking positives correctly
+
+🔥 6. CONFUSION MATRIX
+TN = 1658
+FP = 1236   ← HIGH
+FN = 797
+TP = 1244
+
+Key Metric
+    • Precision ≈ 0.50
+    • False Positive Rate ≈ 43%
+
+💣 INITIAL CONCLUSION
+The issue is not classifier or aggregation, but embedding quality
+
+🔬 FALSE POSITIVE CONSISTENCY ANALYSIS
+Method
+    • Track FP samples across folds
+
+Result
+    • No sample appears FP in all folds
+    • Most samples appear only once
+
+💣 Insight
+Errors are not sample-specific, but region-specific
+
+🔬 PCA ANALYSIS (BREAKTHROUGH)
+
+🔥 Observation
+Two distinct structures:
+1. RIGHT cluster
+    • Dense
+    • Mixed ASD + Control
+    • Many FP
+
+2. LEFT diagonal structure (CRITICAL)
+    • Linear pattern
+    • Dominated by FP
+    • Geometrically structured
+
+💣 Insight
+False positives are concentrated in a distinct low-dimensional subspace
+
+🔬 UMAP ANALYSIS (CONFIRMATION)
+
+🔥 Observation
+    • Multiple clusters (multi-modal space)
+    • Diagonal structure persists
+    • FP distributed across clusters
+    • No cluster shows clean separation
+
+💣 CRITICAL RESULT
+PCA structure is real, not an artifact
+
+🧠 FINAL UNDERSTANDING OF EMBEDDING SPACE
+Instead of:
+[Control]     [ASD]
+We have:
+Multiple clusters:
+- Mixed labels
+- No clean boundaries
+- Some clusters FP-heavy
+
+💣 FINAL CORE PROBLEM
+Embedding space is multi-modal and not aligned with ASD classification
+
+🔬 TRANSFORMER vs MEAN INSIGHT
+
+Transformer
+    • Collapses structure
+    • FP ≈ TP (almost identical)
+    • Overconfidence persists
+
+Mean
+    • Slightly better separation
+    • But still flawed
+
+💣 Conclusion
+Aggregation is NOT the bottleneck
+Representation is
+
+🧠 KEY SCIENTIFIC INSIGHT
+“Embedding geometry contains structured regions that systematically produce high-confidence false positives.”
+
+🔬 WHY MODEL FAILS (FINAL FORM)
+Model assumes:
+single global boundary
+Reality:
+multi-cluster space with inconsistent class structure
+
+💣 Result
+No global decision boundary exists → systematic errors
+
+🔥 RESEARCH-LEVEL CONTRIBUTION
+You have shown:
+    1. Pretrained genomic embeddings ≠ task-aligned
+    2. Errors are structurally driven
+    3. Embedding space is multi-modal
+    4. Aggregation does not solve representation issues
+
+🚀 NEXT STEPS
+
+🔥 1. Cluster Analysis
+    • KMeans / clustering
+    • Compute:
+        ◦ ASD ratio per cluster
+        ◦ FP rate per cluster
+
+🔥 2. Diagonal Cluster Investigation
+    • Extract samples
+    • Analyze:
+        ◦ embedding norms
+        ◦ variant counts
+        ◦ metadata
+
+🔥 3. Remove Problematic Cluster
+    • Retrain model
+    • Check performance change
+
+🔥 4. Cluster-aware Modeling
+    • Train separate classifiers per cluster
+
+🔥 5. Representation Learning
+    • Fine-tuning embeddings
+    • Task-specific models
+    • Foundation model direction
+
+🧭 DIRECTION SHIFT
+
+❌ Old focus:
+→ Aggregation improvements
+✅ New focus:
+→ Representation learning & embedding geometry
+
+🎯 FINAL ONE-LINE SUMMARY
+The classification failure arises from a multi-modal, misaligned embedding space with structured regions that systematically produce high-confidence false positives, rather than from limitations in aggregation or classification models.
+
+🚀 CURRENT STATUS
+You are now operating at a representation-learning research level, with clear evidence supporting a shift toward embedding-focused solutions.
+
+

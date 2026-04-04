@@ -1,0 +1,115 @@
+15q deletion
+15q duplication
+15q (unspecified)
+16p11.2 deletion
+16p11.2 duplication
+16p11.2 (unspecified)
+17p11.2 deletion
+17p11.2 duplication
+17p11.2 (unspecified)
+17q12 deletion
+17q12 duplication
+17q12 (unspecified)
+1q21.1 deletion
+1q21.1 duplication
+1q21.1 (unspecified)
+22q11 deletion
+22q11 duplication
+22q11 (unspecified)
+22q13.3 deletion
+22q13.3 duplication
+22q13.3 (unspecified)
+22q13_deletion
+2p16.3 deletion
+2p16.3 duplication
+2p16.3 (unspecified)
+3q29 deletion
+3q29 duplication
+3q29 (unspecified)
+7q11.23 deletion
+7q11.23 duplication
+7q11.23 (unspecified)
+ADNP
+ADSL
+AHDC1
+ALDH5A1
+Angelman
+ANK2
+ANKRD11
+ARID1B
+ARX
+ASH1L
+ASXL3
+AUTS2
+BCKDK
+BCL11A
+CACNA1C
+CDKL5
+CHD2
+CHD7
+CHD8
+CREBBP
+DDX3X
+DHCR7
+DMPK
+DSCAM
+DYRK1A
+EHMT1
+EP300
+FMR1
+FOXP1
+Fragile_X
+Fragile X carrier
+Fragile X premutation carrier
+GIGYF2
+GRIN2B
+IQSEC2
+KIAA2022
+MBD5
+MBOAT7
+MED13L
+MYT1L
+NCKAP1
+NF1
+NIPBL
+NLGN2
+NLGN3
+Noonan
+NRXN1
+NRXN2
+NRXN3
+NSD1
+Other, not sure
+PACS1
+POGZ
+POMGNT1
+Prader-Willi Syndrome
+PTCHD1
+PTEN
+RAI1
+Rett/MECP2
+RIMS1
+SCN1A
+SCN2A
+SETBP1
+SETD2
+SETD5
+SHANK2
+SHANK3
+SLC6A1
+SLC9A6 (NHE6)
+SON
+STXBP1
+SUV420H1
+SYNGAP1
+TBCK
+TRIO
+TRIP12
+Trisomy 21 (Down Syndrome)
+TSC
+TSHZ3
+UBE3A
+UPF3B
+VPS13B
+WAC
+ZBTB20

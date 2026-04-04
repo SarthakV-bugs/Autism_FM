@@ -1,0 +1,6 @@
+This folder consists of the following:
+1. pilot.txt file with the SPID for the 50 samples.
+2. 500 variants for each sample, which were used for pilot level exploratory study with 50 samples.
+3. 500 variant-centered FASTA sequences.
+4. An experiment folder which consists of domain adaptive fine-tuning script, classifier script which performs MIL classification for this 50 samples.
+5. A debugging folder for analyzing the generated embeddings.
