@@ -1,0 +1,28 @@
+#use this file to create symlinks for the gvcf files present in the sub directories at  /home/group_shyam/.../gvcfs
+
+# 1. Clean temp folder
+rm -rf /tmp/gvcf_20k
+mkdir -p /tmp/gvcf_20k
+
+# 2. Navigate to gVCF directory
+cd /home/group_shyam01/data/SPARK/pub/iWES_V2/variants/deepvariant/gvcf
+
+# 3. Symlink .gvcf.gz files (clean paths, no extra ./)
+find . -name "*.gvcf.gz" | sed 's|^\./||' | head -20000 | xargs -I {} ln -sf "$(pwd)/{}" /tmp/gvcf_20k/
+
+# 4. Symlink .tbi files (same 20k files)
+find . -name "*.gvcf.gz.tbi" | sed 's|^\./||' | head -20000 | xargs -I {} ln -sf "$(pwd)/{}" /tmp/gvcf_20k/
+
+# 5. Verify both exist
+ls -la /tmp/gvcf_20k/*.gvcf.gz* | head -10
+
+# 6. Run pipeline
+cd /mnt/data/shyam/sarthak/SPARK_DAFT/category1_test
+python production/variant_windows_gene_specific.py \
+  --vcf_dir /tmp/gvcf_20k \
+  --ref /mnt/data/shyam/sarthak/SPARK_DAFT/pilot_v1/hg38.fa \
+  --genes production/sfari_category1_genes.bed \
+  --out_dir ./variant_windows_sfari \
+  --workers 8 \
+  --shards 4
+

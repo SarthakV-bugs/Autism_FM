@@ -1,0 +1,17 @@
+============================================================
+DIAGONAL CLUSTER DIAGNOSTIC SUMMARY
+============================================================
+PC1 threshold       : -4.0
+Cluster size        : 1113 samples
+Main cohort size    : 3822 samples
+Cluster ASD rate    : 17.0%
+Main cohort ASD rate: 48.5%
+
+--- Family structure ---
+  Unique families in cluster : 1092
+  Unique families in main    : 3691
+  Avg cluster family size    : 1.02
+
+--- Variant counts ---
+  Cluster: 647.6 ± 52.8
+  Main   : 662.7 ± 56.3

@@ -1,6 +1,7 @@
 # IDEs
 .idea/
 .vscode/
+
 __pycache__/
 
 # Data & Binary Files (Large files)
@@ -16,3 +17,47 @@ pilot_study/variants/
 pilot_study/debugging/
 experiments/*.npy
 
+# Data
+dataset_tokenized_*/
+processed_dataset/
+reference_genome/
+fasta_flanked/
+embeddings/
+
+# Embedding files
+*.pt
+*.pth
+*.ckpt
+
+# Training outputs
+transformer_runs_*/
+*_results/
+*_plots/
+
+# VS Code
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model files
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+
+# Experiment outputs
+transformer_runs/
+transformer_runs*
+runs/
+*_plots/
+*_results/
+
+# Data
+dataset_tokenized_*/
+processed_dataset/
+reference_genome/
+fasta_flanked/
+embeddings/
