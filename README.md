@@ -206,14 +206,6 @@ This is a research repository, not a packaged library. The scripts are intended 
 5. Extract embeddings and evaluate with logistic regression or analysis scripts
 6. Compare against baseline mean-pooled representations
 
-## License
-
-No explicit license file is present in the repository root at this time. If you plan to reuse or distribute the code, confirm the appropriate license terms with the repository owner before publication or downstream use.
-
-## Contact and Maintenance
-
-This repository appears to be a personal research project under the GitHub user `SarthakV-bugs`. For project-specific questions, usage details, or data access, please coordinate with the project owner or repository maintainer.
-
 ## Summary
 
 `Autism_FM` is a genomics and machine learning research repository focused on learning ASD-related sample representations from per-variant embeddings. The main technical contribution is a transformer-based aggregation model that converts a set of variant embeddings into a single person-level representation for downstream phenotype classification and biomedical interpretation.
